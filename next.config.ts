@@ -10,6 +10,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   experimental: { serverActions: { bodySizeLimit: '6mb' } },
+  // L'adresse technique de Vercel renvoie vers le vrai nom de domaine (une seule version pour Google).
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'pur-essence-bio.vercel.app' }],
+        destination: 'https://www.puressencebio.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
