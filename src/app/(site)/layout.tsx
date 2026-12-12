@@ -25,13 +25,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             image: `${SITE_URL}/images/og-default.jpg`,
             telephone: s.phone_cm || undefined,
             email: s.email || undefined,
-            address: s.address ? { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'CM' } : undefined,
+            address: s.address ? { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: 'Yaoundé', addressCountry: 'CM' } : undefined,
             areaServed: 'Worldwide',
             sameAs: [s.facebook, s.instagram, s.tiktok].filter(Boolean),
           }).replace(/</g, '\\u003c'),
         }}
       />
-      <a href="#contenu" className="skip-link">
+      <a href="#contenu" className="skip-link" data-nosnippet="">
         Aller au contenu
       </a>
       {s.whatsapp_cm && (
@@ -40,6 +40,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           target="_blank"
           rel="noopener"
           className="whatsapp-float"
+          data-nosnippet=""
           aria-label="Écrire sur WhatsApp"
         >
           <i className="fab fa-whatsapp"></i>

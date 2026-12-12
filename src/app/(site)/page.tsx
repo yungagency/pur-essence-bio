@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 import { preload } from 'react-dom';
 import ProductCard from '@/components/ProductCard';
 import Quiz from '@/components/Quiz';
@@ -41,6 +42,19 @@ export default async function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: "Pur'Essence",
+            alternateName: ["Pur'Essence Bio", 'Puressence Bio'],
+            url: `${SITE_URL}/`,
+            inLanguage: 'fr',
+          }).replace(/</g, '\\u003c'),
+        }}
+      />
       <section className="hero hero-photo">
         <div className="hero-bg" style={{ backgroundImage: "url('/images/ambiance/conseillere.webp')" }} aria-hidden="true" />
         <div className="hero-overlay" aria-hidden="true" />

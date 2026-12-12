@@ -21,7 +21,7 @@ export default function Header() {
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-nosnippet="">
       <div className="container header-inner">
         <Link href="/" aria-label="Pur'Essence — accueil" onClick={() => setOpen(false)}>
           <Logo />

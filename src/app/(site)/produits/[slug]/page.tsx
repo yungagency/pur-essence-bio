@@ -81,6 +81,15 @@ export default async function ProductPage({ params }: Props) {
               brand: { '@type': 'Brand', name: "Pur'Essence" },
               category: CATEGORY_LABELS[p.category] ?? p.category,
               url: `${SITE_URL}/produits/${p.slug}`,
+              offers: p.price_fcfa
+                ? {
+                    '@type': 'Offer',
+                    price: p.price_fcfa,
+                    priceCurrency: 'XAF',
+                    availability: p.in_stock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                    url: `${SITE_URL}/produits/${p.slug}`,
+                  }
+                : undefined,
             },
             {
               '@context': 'https://schema.org',
