@@ -2429,3 +2429,6 @@ a.mention:hover { text-decoration-color: var(--accent); }
 /* Contraste des sur-titres (accessibilité) */
 .eyebrow { color: #8a6a2e; }
 .diagnostic-section .eyebrow { color: var(--gold-light, #e3c98f); }
+
+/* Adresses e-mail par région dans le pied de page : sur une seule ligne */
+.footer-col a.footer-email { white-space: nowrap; font-size: 0.82rem; letter-spacing: -0.01em; }

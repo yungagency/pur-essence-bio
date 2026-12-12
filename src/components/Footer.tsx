@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 import { telHref, waLink } from '@/lib/format';
 import type { Settings } from '@/lib/types';
+import { publicEmail, regionalEmails } from '@/lib/contacts';
 
 export default function Footer({ s }: { s: Settings }) {
   return (
@@ -32,7 +33,13 @@ export default function Footer({ s }: { s: Settings }) {
             <h4>Contact</h4>
             {s.phone_cm && <a href={telHref(s.phone_cm)}>🇨🇲 {s.phone_cm}</a>}
             {s.phone_ca && <a href={telHref(s.phone_ca)}>🇨🇦 {s.phone_ca}</a>}
-            {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
+            {regionalEmails(s).length > 0
+              ? regionalEmails(s).map((r) => (
+                  <a key={r.email} href={`mailto:${r.email}`} title={r.label} className="footer-email">
+                    {r.flag}&nbsp;{r.email}
+                  </a>
+                ))
+              : s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
             {s.address && <span className="plain">{s.address}</span>}
             {s.address_ca && <span className="plain">{s.address_ca}</span>}
           </div>
@@ -47,8 +54,8 @@ export default function Footer({ s }: { s: Settings }) {
                 <i className="fab fa-whatsapp"></i>
               </a>
             )}
-            {s.email && (
-              <a href={`mailto:${s.email}`} aria-label="Email">
+            {publicEmail(s) && (
+              <a href={`mailto:${publicEmail(s)}`} aria-label="Email">
                 <i className="fas fa-envelope"></i>
               </a>
             )}

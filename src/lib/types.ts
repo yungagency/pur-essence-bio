@@ -64,6 +64,9 @@ export type Settings = {
   phone_ca: string;
   whatsapp_ca: string;
   email: string;
+  email_cm: string;
+  email_ca: string;
+  email_eu: string;
   address: string;
   address_ca: string;
   hours: string;
@@ -100,7 +103,10 @@ export const SETTING_LABELS: Record<keyof Settings, string> = {
   whatsapp_cm: 'WhatsApp Cameroun (chiffres uniquement, ex. 237650826738)',
   phone_ca: 'Téléphone Canada (affiché) — laisser vide pour masquer',
   whatsapp_ca: 'WhatsApp Canada (chiffres uniquement) — laisser vide pour masquer',
-  email: 'Email',
+  email: 'Email principal (mentions légales, notifications)',
+  email_cm: 'Email Cameroun / Afrique — vide = masqué',
+  email_ca: 'Email Canada — vide = masqué',
+  email_eu: 'Email Europe — vide = masqué',
   address: 'Adresse (Cameroun)',
   address_ca: 'Adresse (Canada) — laisser vide pour masquer',
   hours: "Horaires d'ouverture",

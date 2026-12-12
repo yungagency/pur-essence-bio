@@ -1,3 +1,4 @@
+import { regionalEmails } from '@/lib/contacts';
 import type { Metadata } from 'next';
 import { ContactForm } from '@/components/forms';
 import { getSettings } from '@/lib/data';
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const s = await getSettings();
+  const emails = regionalEmails(s);
   const mapQuery = encodeURIComponent(s.address || 'Mimboman, Yaoundé');
   return (
     <>
@@ -66,7 +68,7 @@ export default async function ContactPage() {
                 </div>
               </div>
             )}
-            {s.email && (
+            {(emails.length > 0 || s.email) && (
               <div className="contact-item">
                 <div className="contact-item-icon">
                   <i className="fas fa-envelope"></i>
@@ -74,7 +76,16 @@ export default async function ContactPage() {
                 <div>
                   <h4>Email</h4>
                   <p>
-                    <a href={`mailto:${s.email}`}>{s.email}</a>
+                    {emails.length > 0 ? (
+                      emails.map((r, i) => (
+                        <span key={r.email}>
+                          {i > 0 && <br />}
+                          {r.flag} {r.label} : <a href={`mailto:${r.email}`}>{r.email}</a>
+                        </span>
+                      ))
+                    ) : (
+                      <a href={`mailto:${s.email}`}>{s.email}</a>
+                    )}
                   </p>
                 </div>
               </div>

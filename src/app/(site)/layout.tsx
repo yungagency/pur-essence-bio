@@ -24,7 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             logo: `${SITE_URL}/images/logo.png`,
             image: `${SITE_URL}/images/og-default.jpg`,
             telephone: s.phone_cm || undefined,
-            email: s.email || undefined,
+            email: s.email_cm || s.email || undefined,
             address: s.address ? { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: 'Yaoundé', addressCountry: 'CM' } : undefined,
             areaServed: 'Worldwide',
             sameAs: [s.facebook, s.instagram, s.tiktok].filter(Boolean),
