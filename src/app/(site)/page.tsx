@@ -15,9 +15,9 @@ const UNIVERS = [
 ];
 
 export const metadata: Metadata = {
-  title: { absolute: "Pur'Essence | Huiles essentielles et huiles végétales bio à Yaoundé" },
+  title: { absolute: "Pur'Essence | Huiles essentielles et huiles végétales bio" },
   description:
-    "Huiles essentielles, huiles végétales et synergies aromatiques bio à Yaoundé (Mimboman). Conseils personnalisés, consultations en aromathérapie, commande sur WhatsApp et livraison partout dans le monde.",
+    "Huiles essentielles, huiles végétales et synergies aromatiques bio. Conseils personnalisés, consultations en aromathérapie, commande sur WhatsApp et livraison partout dans le monde.",
   alternates: { canonical: '/' },
 };
 
@@ -59,7 +59,7 @@ export default async function HomePage() {
         <div className="hero-bg" style={{ backgroundImage: "url('/images/ambiance/conseillere.webp')" }} aria-hidden="true" />
         <div className="hero-overlay" aria-hidden="true" />
         <div className="container hero-copy reveal">
-          <span className="eyebrow">Pur'Essence · Yaoundé</span>
+          <span className="eyebrow">Pur'Essence · Canada · Europe · Afrique</span>
           <h1>Retrouvez l'essence pure de la nature</h1>
           <p>Huiles essentielles, huiles végétales et mélanges naturels, avec des conseils personnalisés pour les utiliser en toute sécurité.</p>
           <div className="hero-actions">
